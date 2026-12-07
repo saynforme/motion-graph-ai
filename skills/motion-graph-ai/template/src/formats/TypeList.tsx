@@ -43,13 +43,6 @@ export type TypeListProps = {
   storyboard?: Array<{ at: number; label: string; text: string }>;
 };
 
-/** beats for scripts/vo-align.py, in section order */
-export const typeListBeats = (p: TypeListProps) => [
-  { vo: p.hook.vo, then_vo: p.hook.thenVo },
-  ...p.types.map((t) => ({ vo: t.vo, then_vo: t.thenVo })),
-  { vo: p.cta.vo, then_vo: null },
-];
-
 const DEFAULT_SECTION = 6;
 export const calculateTypeList: CalculateMetadataFunction<TypeListProps> = async ({ props, compositionId }) => {
   const n = props.types.length + 2;
