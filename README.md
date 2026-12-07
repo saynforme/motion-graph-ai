@@ -39,3 +39,17 @@ Edit `src/brand/theme.ts`, add your logo to `public/brand/logo.png`, push to a G
 ## Requirements
 Node 22, Python 3.11 with `faster-whisper` (for VO alignment), ffmpeg, ImageMagick (storyboards). The GitHub
 workflow installs all of these itself.
+
+## Bundled: 3D engineering video skills
+Three more skills ship in this plugin, vendored from
+[davidalfasunarna/3d-engineering-video-claude-skills](https://github.com/davidalfasunarna/3d-engineering-video-claude-skills)
+(GPL-3.0-or-later, unchanged):
+
+| Skill | What |
+|---|---|
+| `3d-engineering-video` | 9:16 3D cutaway explainer (Blender code, AI VO, word-by-word captions) from a script, topic or reference video |
+| `reference-short-teardown` | measures a reference short: pace, captions, camera, beats, audio |
+| `higgsfield-blender-render` | renders the Blender scene on a rented Higgsfield GPU with QA and credit limits |
+
+They need the Higgsfield MCP connector (paid credits) and install Blender as a Python module (~1 GB) on first use.
+Kit, examples and docs: `third_party/3d-engineering-video-claude-skills/` (see `VENDORED.md`).
