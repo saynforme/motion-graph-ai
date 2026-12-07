@@ -1,0 +1,7 @@
+{
+  "name": "motion-graph-ai",
+  "owner": { "name": "Behind Cube" },
+  "plugins": [
+    { "name": "motion-graph-ai", "description": "Short-form motion-graphics content factory for any niche.", "source": "./", "category": "productivity" }
+  ]
+}

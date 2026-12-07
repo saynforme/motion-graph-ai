@@ -1,0 +1,6 @@
+# Render queue for GitHub Actions. Edit this file + push = the workflow runs.
+# Results land on the `renders` branch, folder latest/.
+#   vo <id> <raw-audio-path>     align the VO per sentence (faster-whisper), commits public/vo/<id>.timing.json
+#   storyboard <id ...>          key-frame sheet
+#   render <id ...>              mp4 + contact sheet
+# Keep a "# run <timestamp>" line and change it each time, so the file always changes and the workflow triggers.

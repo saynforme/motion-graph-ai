@@ -1,0 +1,41 @@
+# motion-graph-ai
+
+A Claude Code skill for running a short-form motion-graphics channel (Instagram Reels, TikTok, YouTube Shorts) in
+any niche, with Claude as producer and the owner approving each step.
+
+Built from a live account (gaming niche, Nov–Dec 2026): the 2D flat style, the "N tipe X" format and the comment
+loop in this kit took the account from ±1.300 to 3.500 views per video and doubled its interactions.
+
+## What you get
+- **Template project** (Remotion + TypeScript): brand tokens, a poseable flat character, cube wipe, kinetic type,
+  subtitles and end card, a ready "N tipe X" format driven by a data file, synthesized SFX.
+- **VO pipeline:** TTS script rules + `vo-align.py` (faster-whisper) that times every screen to the voice.
+- **Rendering on GitHub Actions:** edit `render-queue.txt`, push, get the mp4 + storyboard on branch `renders`.
+- **Playbook:** approval gates, format catalog with real results, hook and copy rules, motion numbers, growth and
+  risk playbook.
+
+## Install
+Claude Code plugin:
+```
+/plugin marketplace add <github-owner>/motion-graph-ai
+/plugin install motion-graph-ai
+```
+Or copy the skill folder:
+```
+git clone https://github.com/<github-owner>/motion-graph-ai.git
+cp -r motion-graph-ai/skills/motion-graph-ai ~/.claude/skills/
+```
+
+## Start a new niche
+Tell Claude: "bikin content factory motion graph buat niche <X>". The skill asks the intake questions, then runs:
+```
+bash ~/.claude/skills/motion-graph-ai/scripts/new-project.sh my-niche "Brand Name" "@handle"
+cd my-niche && npm install && npx tsc --noEmit
+npx remotion studio
+```
+Edit `src/brand/theme.ts`, add your logo to `public/brand/logo.png`, push to a GitHub repo, and say
+"video selanjutnya".
+
+## Requirements
+Node 22, Python 3.11 with `faster-whisper` (for VO alignment), ffmpeg, ImageMagick (storyboards). The GitHub
+workflow installs all of these itself.

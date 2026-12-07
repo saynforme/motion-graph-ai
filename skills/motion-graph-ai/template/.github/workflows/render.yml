@@ -1,0 +1,92 @@
+name: Render
+
+on:
+  push:
+    paths:
+      - "render-queue.txt"
+      - ".github/workflows/render.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: System tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg imagemagick fonts-dejavu-core
+
+      - name: Install
+        run: |
+          npm ci
+          pip install -q faster-whisper==1.2.1
+
+      - name: Typecheck
+        run: npx tsc --noEmit
+
+      - name: Run queue
+        id: queue
+        continue-on-error: true
+        run: node scripts/ci.mjs
+
+      - name: Save VO timing back to the branch
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain public/vo)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add public/vo
+            git commit -m "VO timing from render run ${{ github.run_number }}"
+            git push
+          fi
+
+      - name: Publish to renders branch
+        if: always()
+        run: |
+          DEST="$RUNNER_TEMP/renders"
+          git fetch origin renders || true
+          if git show-ref --quiet refs/remotes/origin/renders; then
+            git worktree add "$DEST" origin/renders
+            cd "$DEST" && git checkout -B renders
+          else
+            git worktree add --detach "$DEST"
+            cd "$DEST" && git checkout --orphan renders && git rm -rqf .
+          fi
+          rm -rf latest && mkdir -p latest
+          cp -r "$GITHUB_WORKSPACE/out/ci/." latest/ 2>/dev/null || true
+          echo "Run ${{ github.run_number }} · ${{ github.ref_name }} · ${{ github.sha }}" > latest/RUN.txt
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Render run ${{ github.run_number }} (${{ github.ref_name }})" || echo "nothing to commit"
+          git push -f origin renders
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: render-${{ github.run_number }}
+          path: out/ci
+          retention-days: 14
+
+      - name: Fail if the queue failed
+        if: steps.queue.outcome == 'failure'
+        run: exit 1
