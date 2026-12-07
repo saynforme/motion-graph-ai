@@ -6,6 +6,11 @@ any niche, with Claude as producer and the owner approving each step.
 Built from a live account (gaming niche, Nov–Dec 2026): the 2D flat style, the "N tipe X" format and the comment
 loop in this kit took the account from ±1.300 to 3.500 views per video and doubled its interactions.
 
+## Contoh hasil
+<img src="examples/contoh-tipe/preview.gif" width="220" alt="Contoh video format N tipe X"> <img src="examples/style-board/style-board.png" width="420" alt="Style board">
+
+Video contoh dari template, style board, dan contoh video 3D: [`examples/`](examples/README.md).
+
 ## What you get
 - **Template project** (Remotion + TypeScript): brand tokens, a poseable flat character, cube wipe, kinetic type,
   subtitles and end card, a ready "N tipe X" format driven by a data file, synthesized SFX.
