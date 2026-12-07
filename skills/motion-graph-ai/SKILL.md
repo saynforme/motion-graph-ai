@@ -25,7 +25,8 @@ Nov–Dec 2026); the data lessons are in `reference/growth-playbook.md`.
 3. **Brand:** edit `src/brand/theme.ts` (roles, not colours: primary = "us", warm = "them"/emotion,
    focus = one highlight per frame). Logo → `public/brand/logo.png` and `HAS_LOGO = true` in `src/brand/ui.tsx`.
    Fill `docs/brand.md`. Rules for choosing the palette: `reference/motion-fundamentals.md` §A.
-4. **Formats:** pick 3–5 from `reference/formats.md` for the niche; write the topic bank in
+4. **Formats & style:** pick 3–5 from `reference/formats.md` for the niche and one base style (+ one accent
+   style) from `reference/style-library.md`; write the topic bank in
    `docs/content-system.md` (template provided).
 5. **GitHub:** push the project; the workflow in `.github/workflows/render.yml` renders from `render-queue.txt`
    and publishes results to branch `renders` (`latest/`).
@@ -68,7 +69,7 @@ Read `reference/workflow.md` for the full protocol. Short version:
 | `template/scripts/` | `vo-align.py`, `beats-json.ts`, `ci.mjs`, `storyboard.mjs`, `make-sfx.py` |
 | `template/.github/workflows/render.yml` | GitHub render pipeline → branch `renders` |
 | `template/docs/` | brand, content-system, calendar, scorecard templates + project `CLAUDE.md` |
-| `reference/` | workflow, formats, copy & hooks, VO/TTS, motion fundamentals, growth playbook |
+| `reference/` | workflow, formats, copy & hooks, VO/TTS, motion fundamentals, style library (14 styles + palettes + recipes), growth playbook |
 
 New format? Copy `TypeList.tsx` as a starting point, keep the same props pattern (`timing` filled by
 `calculateMetadata` from the VO file) so the VO and storyboard tooling keeps working.

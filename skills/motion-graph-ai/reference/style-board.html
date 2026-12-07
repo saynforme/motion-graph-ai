@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motion Style Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a studio's reference reel, confident and quiet around loud work
+   IDEA a festival programme wall: every style is a 9:16 phone frame playing its own loop
+   PICTURE the wall of 15 live loops, each built only from its palette and motion recipe
+   COLOUR screening-room black #0c0b0d, paper #f2eee6, one signal red #ff4b2b for filters and the kit band
+   TYPE Archivo wide 800 + Inter
+   LAYOUT title across the top, filter row, then the wall (5 / 3 / 2 columns); rhythm chart and rules below */
+:root{color-scheme:dark;--bg:#0c0b0d;--ink:#f2eee6;--mut:#a39d93;--line:#2a272c;--sig:#ff4b2b;--card:#151317}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:800 clamp(34px,5vw,52px)/1.05 Archivo,Inter,sans-serif;font-stretch:112%;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h2{font:800 clamp(24px,3vw,32px)/1.1 Archivo,Inter,sans-serif;font-stretch:112%;letter-spacing:-.01em;margin:0 0 14px}
+.lede{color:var(--mut);max-width:68ch;margin:0}
+.lede b{color:var(--ink);font-weight:600}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+.filters button{font:600 15px Inter,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer}
+.filters button:hover{border-color:var(--mut)}
+.filters button[aria-pressed=true]{background:var(--sig);border-color:var(--sig);color:#fff}
+.filters button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.wall{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 18px}
+@media(max-width:1100px){.wall{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}}
+.card[hidden]{display:none}
+.frame{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 0 0 1px var(--line)}
+.frame svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.num{position:absolute;left:8px;top:8px;font:500 12px "JetBrains Mono",monospace;background:rgba(0,0,0,.55);color:#fff;padding:2px 6px;border-radius:4px;z-index:2}
+.meta{padding:10px 2px 0}
+.meta h3{font:800 17px/1.15 Archivo,Inter,sans-serif;font-stretch:112%;margin:0 0 2px}
+.src{font-size:13px;color:var(--mut);margin:0 0 8px;line-height:1.35}
+.chips{display:flex;height:18px;border-radius:4px;overflow:hidden;margin-bottom:8px}
+.chips i{flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:13px;color:var(--mut)}
+.tags span{white-space:nowrap}
+.tags .cost{color:var(--ink)}
+.tags .job{color:var(--sig)}
+/* rhythm chart */
+.rh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.rh{grid-template-columns:minmax(0,1fr)}}
+.bars{position:relative}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:14px;margin:4px 0}
+.row .lab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .trk{position:relative;height:14px}
+.row .bar{position:absolute;left:0;top:0;bottom:0;background:var(--ink);border-radius:2px}
+.row .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--mut);white-space:nowrap}
+.row.est .bar{background:repeating-linear-gradient(90deg,var(--mut) 0 4px,transparent 4px 7px)}
+.kit{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--sig) 22%,transparent);border-inline:1px solid var(--sig);pointer-events:none}
+.axis{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.4em;gap:10px;font-size:13px;color:var(--mut);margin-top:6px}
+.axis div{display:flex;justify-content:space-between}
+.note{font-size:14px;color:var(--mut);margin:10px 0 0}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:8px}
+@media(max-width:860px){.rules{grid-template-columns:minmax(0,1fr)}}
+.rule{border-top:3px solid var(--ink);padding-top:12px}
+.rule h3{font:800 18px/1.2 Archivo,Inter,sans-serif;font-stretch:112%;margin:0 0 6px}
+.rule p{margin:0;color:var(--mut);font-size:15px}
+.rule p b{color:var(--ink);font-weight:600}
+.mood{color:var(--mut);font-size:15px;max-width:80ch}
+footer{color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+/* motion */
+.a{animation-duration:var(--d,4s);animation-iteration-count:infinite;animation-timing-function:linear;transform-box:fill-box;transform-origin:center}
+@keyframes hue{0%,24.9%{fill:#E0349E}25%,49.9%{fill:#C9363E}50%,74.9%{fill:#7CF2A8}75%,100%{fill:#2B2550}}
+@keyframes push{0%{transform:scale(1)}100%{transform:scale(1.06)}}
+@keyframes pour{0%,10%{transform:scaleY(0)}45%,62%{transform:scaleY(1)}63%,100%{transform:scaleY(1)}}
+@keyframes card{0%,62%{opacity:0}64%,96%{opacity:1}100%{opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes flash{0%,46%{opacity:0}48%,52%{opacity:1}54%,100%{opacity:0}}
+@keyframes zoom{0%,46%{transform:scale(1)}50%{transform:scale(1.25)}60%,100%{transform:scale(1.08)}}
+@keyframes pan{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes drift{0%{transform:translate(0,0)}50%{transform:translate(8px,-14px)}100%{transform:translate(0,0)}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.015)}}
+@keyframes swap{0%,32%{opacity:1}33%,100%{opacity:0}}
+@keyframes rise{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@keyframes land{0%,8%{transform:translateY(-140%) scale(1,1)}16%{transform:translateY(0) scale(1.18,.8)}22%{transform:scale(.94,1.08)}28%,100%{transform:scale(1,1)}}
+@keyframes slideL{from{transform:translateX(0)}to{transform:translateX(-25%)}}
+@keyframes smear{0%,70%{transform:translateX(0) skewX(0)}80%{transform:translateX(-30%) skewX(-25deg)}81%{transform:translateX(30%) skewX(-25deg)}92%,100%{transform:translateX(0) skewX(0)}}
+@keyframes orb{0%{transform:translate(0,0)}33%{transform:translate(40px,120px)}66%{transform:translate(-50px,40px)}100%{transform:translate(0,0)}}
+@keyframes draw{0%{stroke-dashoffset:1}40%,60%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
+@keyframes boil{0%,100%{transform:translate(0,0)}50%{transform:translate(1px,-1px)}}
+@keyframes type{from{width:0}to{width:100%}}
+@keyframes glow{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes wipe{0%,8%{transform:translateX(-100%)}30%,100%{transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.a,.a *{animation-play-state:paused!important}}
+</style>
+</head>
+<body>
+<header class="band">
+<div class="wrap">
+<h1>Motion Style Board: 14 gaya + 1 format</h1>
+<p class="lede">Dibedah dari <b>The Best Motion Design &amp; Animation of 2026 So Far</b> (18,5 menit, ±40 karya). Tiap frame di bawah bukan potongan karya aslinya: itu loop yang dibangun ulang dari <b>palet dan resep geraknya saja</b>, jadi bisa langsung diterjemahkan ke Remotion. Resep lengkap: <b>reference/style-library.md</b>.</p>
+<div class="filters" id="filters" role="group" aria-label="Saring berdasarkan job">
+<button type="button" data-f="all" aria-pressed="true">Semua</button>
+<button type="button" data-f="Hook" aria-pressed="false">Hook</button>
+<button type="button" data-f="Body" aria-pressed="false">Body</button>
+<button type="button" data-f="CTA" aria-pressed="false">Payoff / CTA</button>
+<button type="button" data-f="Brand" aria-pressed="false">Brand</button>
+<button type="button" data-f="Mudah" aria-pressed="false">Biaya: mudah</button>
+</div>
+</div>
+</header>
+
+<main>
+<section class="band" style="padding-top:0">
+<div class="wrap"><div class="wall" id="wall"></div></div>
+</section>
+
+<section class="band" style="background:#141215">
+<div class="wrap rh">
+<div>
+<h2>Gaya yang terasa premium justru ritmenya disiplin, bukan paling cepat</h2>
+<p class="lede">Rata-rata seluruh compilation <b>1,53 detik per shot</b>, pas di batas bawah target kit (pita merah, 1,5–2,5 dtk). Gaya "mahal" seperti Soft Focus dan Warm Noir sengaja melambat di 3–4 dtk, tapi tiap shot punya satu aksi kecil. Bar bergaris = angka kegelembung karena dither atau flicker ikut terhitung sebagai potongan.</p>
+<p class="note">Diukur otomatis dengan ffmpeg (scene &gt; 0,28) per segmen karya.</p>
+</div>
+<div class="bars" id="bars"></div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Cara pakai di produksi</h2>
+<div class="rules">
+<div class="rule"><h3>Satu dasar, satu aksen</h3><p>Satu video = <b>satu gaya dasar + maksimal satu gaya aksen</b> (misal Aisle Pop, lalu 1 shot 1-bit Ink di punchline). Lebih dari itu, identitas akun kabur dan algoritma susah mengasosiasikan kreatif dengan audiensnya.</p></div>
+<div class="rule"><h3>Pilih dari job, bukan selera</h3><p><b>Hook</b> butuh kontras ekstrem di frame 1. <b>Body</b> butuh ritme dan teks yang kebaca. <b>Payoff/CTA</b> butuh tenang dan "mahal". Filter di atas memetakan tiap gaya ke job-nya.</p></div>
+<div class="rule"><h3>Uji gaya sebagai variabel</h3><p>Konsep, VO, dan copy sama; ganti gaya saja (2–3 varian). Gaya menang kalau <b>hook rate naik ≥ 20 % dan hold rate tidak turun</b>. Hook naik tapi hold turun = clickbait visual, matikan. Catat kolom "gaya" di scorecard.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<h2>Mood saja, di luar kit 2D</h2>
+<p class="mood">3D realis dan stop-motion fisik dari compilation ini cocok untuk moodboard atau brief ke vendor, bukan dibangun di Remotion: NOMINT (Olympic Winter Games, api), Paul Chadeisson ("Second Skin"), Andreas Wannerstedt ("Soft Logic"), Selim Lallaoui ("Above the Sea"), Catherine Prowse ("Tetris", stop-motion), Robbie C. Ward ("Animal Math", painted).</p>
+</div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">Credit dibaca dari caption video 144p; cek ejaan sebelum dikutip. Semua frame di board ini digambar ulang dari palet dan gerak, tanpa karakter, logo, atau footage dari karya aslinya.</div></footer>
+
+<script>
+{
+const S = [
+ {n:"Duotone Pop",src:"Axel Digoix · Tinariwen “Ergbad Illewo”",pal:["#E0349E","#F2B440","#2B2550","#C9363E","#7CF2A8"],r:1.31,cost:"Mudah",jobs:["Hook","Body"],svg:`
+  <rect width="90" height="160" class="a" style="animation:hue 4s infinite step-end"/>
+  <g class="a" style="--d:1s;animation-name:push;animation-direction:alternate">
+   <circle cx="62" cy="38" r="12" fill="#F2B440"/>
+   <path d="M30 160 C30 120 34 98 45 92 C56 98 60 120 60 160Z" fill="#111" opacity=".85"/>
+   <circle cx="45" cy="80" r="10" fill="#111" opacity=".85"/>
+  </g>`},
+ {n:"Warm Noir",src:"Giant Ant · OpenTable",pal:["#2B1B1E","#684A49","#E76E48","#AC563F","#F0A6A0","#E1123A"],r:3.07,cost:"Mudah",jobs:["CTA","Brand"],svg:`
+  <rect width="90" height="160" fill="#2B1B1E"/>
+  <rect x="0" y="118" width="90" height="42" fill="#684A49"/>
+  <path d="M22 62 L68 62 L45 92Z" fill="none" stroke="#F0A6A0" stroke-width="1.6"/>
+  <path d="M27 66 L63 66 L45 89Z" fill="#E76E48" class="a" style="--d:6s;animation-name:pour;transform-origin:50% 0%"/>
+  <line x1="45" y1="92" x2="45" y2="116" stroke="#F0A6A0" stroke-width="1.6"/><line x1="34" y1="117" x2="56" y2="117" stroke="#F0A6A0" stroke-width="1.6"/>
+  <path d="M0 0 H30 V160 H0Z" fill="#1a1012" opacity=".7"/>
+  <g class="a" style="--d:6s;animation-name:card"><rect width="90" height="160" fill="#E1123A"/><text x="45" y="82" fill="#fff" font-family="Inter" font-weight="600" font-size="6.5" text-anchor="middle">Satu kalimat janji brand.</text></g>`},
+ {n:"1-bit Ink",src:"Mattis Dovier & Chloé Nicquet · Monsoon We Make vol. 3",pal:["#111111","#F2F2F2","#9B9B9B","#616161"],r:0.85,est:1,cost:"Sedang",jobs:["Hook"],svg:`
+  <defs><pattern id="dot" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".8" fill="#F2F2F2"/></pattern></defs>
+  <rect width="90" height="160" fill="#111"/>
+  <g class="a" style="--d:2.4s;animation-name:zoom">
+   <g class="a" style="--d:1.2s;animation:spin 1.2s steps(6) infinite;transform-origin:45px 80px;transform-box:view-box">${Array.from({length:36},(_,i)=>{const a=i*10*Math.PI/180;return `<line x1="${45+Math.cos(a)*22}" y1="${80+Math.sin(a)*22}" x2="${45+Math.cos(a)*120}" y2="${80+Math.sin(a)*120}" stroke="#F2F2F2" stroke-width="${i%3?0.5:1.4}"/>`}).join('')}</g>
+   <circle cx="45" cy="80" r="20" fill="url(#dot)"/><circle cx="45" cy="80" r="20" fill="none" stroke="#F2F2F2" stroke-width="1.5"/>
+  </g>
+  <rect width="90" height="160" fill="#F2F2F2" class="a" style="--d:2.4s;animation-name:flash"/>`},
+ {n:"Golden Hour Flat",src:"Tezo Don Lee · Rimowa",pal:["#E6CDB0","#A66041","#57332C","#D69968","#688799"],r:0.73,est:1,cost:"Mudah",jobs:["Body","Brand"],svg:`
+  <rect width="90" height="160" fill="#E6CDB0"/><rect width="90" height="70" fill="#688799" opacity=".55"/>
+  <g class="a" style="--d:8s;animation-name:pan">${[0,1].map(k=>[0,1,2,3].map(i=>{const x=k*90+i*24;return `<path d="M${x} 120 V60 a10 10 0 0 1 20 0 V120Z" fill="#A66041"/><path d="M${x+20} 120 L${x+48} 150 L${x+28} 150 L${x} 120Z" fill="#57332C" opacity=".45"/>`}).join('')).join('')}</g>
+  <rect y="120" width="90" height="40" fill="#D69968"/>
+  <g class="a" style="--d:3s;animation-name:drift"><rect x="40" y="92" width="7" height="26" rx="3" fill="#57332C"/><circle cx="43.5" cy="88" r="4" fill="#57332C"/></g>`},
+ {n:"Soft Focus Product",src:"Matthieu Loubes · beauty",pal:["#A5AD99","#EFB3CC","#E1CFD6","#708A67","#F4EEE8"],r:4.0,cost:"Mudah",jobs:["CTA"],svg:`
+  <defs><radialGradient id="bl"><stop offset="0" stop-color="#EFB3CC"/><stop offset="1" stop-color="#EFB3CC" stop-opacity="0"/></radialGradient><radialGradient id="lf"><stop offset="0" stop-color="#708A67"/><stop offset="1" stop-color="#708A67" stop-opacity="0"/></radialGradient><linearGradient id="sg" x2="0" y2="1"><stop offset="0" stop-color="#C9CDBE"/><stop offset="1" stop-color="#A5AD99"/></linearGradient></defs>
+  <rect width="90" height="160" fill="url(#sg)"/>
+  <circle cx="18" cy="40" r="26" fill="url(#lf)" class="a" style="--d:7s;animation-name:drift"/>
+  <g class="a" style="--d:8s;animation-name:push;animation-direction:alternate"><rect x="32" y="64" width="26" height="42" rx="5" fill="#F4EEE8"/><rect x="38" y="56" width="14" height="10" rx="2" fill="#E1CFD6"/><rect x="36" y="80" width="18" height="10" fill="#EFB3CC" opacity=".7"/></g>
+  <circle cx="74" cy="118" r="30" fill="url(#bl)" class="a" style="--d:6s;animation-name:drift;animation-direction:reverse"/>
+  <circle cx="20" cy="136" r="22" fill="url(#bl)" class="a" style="--d:9s;animation-name:drift"/>`},
+ {n:"Puffer Frame",src:"caption “Gilga Farm x Moncler”",pal:["#B32A20","#4A889C","#392924","#C98A62"],r:2.29,cost:"Sedang",jobs:["Hook"],svg:`
+  <defs><radialGradient id="pf" cx=".5" cy=".4"><stop offset="0" stop-color="#D9473A"/><stop offset="1" stop-color="#7E1B14"/></radialGradient><pattern id="q" width="30" height="22" patternUnits="userSpaceOnUse"><rect width="30" height="22" fill="url(#pf)"/></pattern></defs>
+  <g class="a" style="--d:3s;animation-name:breathe"><rect width="90" height="160" fill="url(#q)"/>
+  <rect x="14" y="46" width="62" height="68" rx="6" fill="#4A889C" stroke="#E8E1D4" stroke-width="2"/>
+  <g clip-path="inset(0)">
+   <g class="a" style="--d:6s;animation-name:swap"><circle cx="45" cy="74" r="9" fill="#C98A62"/><rect x="34" y="84" width="22" height="22" rx="8" fill="#392924"/></g>
+   <g class="a" style="--d:6s;animation-name:swap;animation-delay:-4s"><rect x="28" y="70" width="34" height="20" rx="4" fill="#E8E1D4"/><circle cx="36" cy="96" r="5" fill="#392924"/><circle cx="54" cy="96" r="5" fill="#392924"/></g>
+   <g class="a" style="--d:6s;animation-name:swap;animation-delay:-2s"><path d="M45 60 L60 100 H30Z" fill="#E8E1D4"/></g>
+  </g></g>`},
+ {n:"Mirror Sunset",src:"Michael Lim (Space Dawg) · Hermès",pal:["#000000","#DA5C54","#E17EB4","#CAA9C6","#F6B98A"],r:2.5,cost:"Mudah",jobs:["CTA","Brand"],svg:`
+  <defs><linearGradient id="ss" x2="0" y2="1"><stop offset="0" stop-color="#CAA9C6"/><stop offset=".55" stop-color="#E17EB4"/><stop offset="1" stop-color="#F6B98A"/></linearGradient><g id="pt"><path d="M45 80 C50 60 52 44 45 24 C38 44 40 60 45 80Z" fill="#DA5C54"/><rect x="42" y="30" width="6" height="12" rx="2" fill="#2C1A1B"/></g></defs>
+  <rect width="90" height="160" fill="url(#ss)"/>
+  <g class="a" style="--d:24s;animation-name:spin;transform-origin:45px 80px;transform-box:view-box">${Array.from({length:8},(_,i)=>`<use href="#pt" transform="rotate(${i*45} 45 80)"/>`).join('')}</g>
+  <circle cx="45" cy="80" r="6" fill="#000"/>`},
+ {n:"Aisle Pop",src:"Jocelyn Charles · “Dealers”",pal:["#F0672B","#D79F52","#9EE0B0","#60679A","#EAE3E4"],r:1.25,cost:"Sedang",jobs:["Body"],svg:`
+  <rect width="90" height="160" fill="#EAE3E4"/>
+  <g class="a" style="--d:5s;animation-name:rise">${(()=>{let s=7,o='';const c=["#F0672B","#D79F52","#9EE0B0","#60679A"];for(let k=0;k<2;k++)for(let y=0;y<8;y++){o+=`<rect x="0" y="${k*160+y*20+16}" width="90" height="3" fill="#60679A"/>`;for(let x=0;x<9;x++){s=s*16807%2147483647;o+=`<rect x="${x*10+1.5}" y="${k*160+y*20+4+(s%4)}" width="7" height="${12-(s%4)}" rx="1" fill="${c[s%4]}"/>`}}return o})()}</g>
+  <rect x="6" y="58" width="78" height="44" rx="4" fill="#F0672B"/>
+  ${"SALE".split('').map((ch,i)=>`<text x="${17+i*18.5}" y="92" font-family="Archivo" font-stretch="112%" font-weight="800" font-size="30" fill="#EAE3E4" text-anchor="middle" class="a" style="--d:3s;animation-name:land;animation-timing-function:ease-out;animation-delay:${i*0.1}s;transform-origin:50% 100%">${ch}</text>`).join('')}`},
+ {n:"Glyph Poster",src:"Falfa Zhu · Zack Kane · Jim Kuwamura",pal:["#DE3A15","#F3E23A","#2F3FD0","#F1ECDF","#111111"],r:2.15,cost:"Mudah",jobs:["Brand","Hook"],svg:`
+  <rect width="90" height="160" fill="#DE3A15"/>
+  <g class="a" style="--d:6s;animation-name:slideL">${Array.from({length:16},(_,i)=>`<rect x="${i*12}" y="128" width="6" height="32" fill="#F3E23A"/>`).join('')}</g>
+  <text x="-6" y="122" font-family="Archivo" font-stretch="112%" font-weight="800" font-size="104" fill="#F1ECDF" letter-spacing="-6">12</text>
+  <circle cx="72" cy="30" r="13" fill="#2F3FD0" class="a" style="--d:2s;animation-name:land;animation-timing-function:ease-out"/>
+  <text x="8" y="22" font-family="Inter" font-weight="600" font-size="6" fill="#111">12.12</text>`},
+ {n:"Gouache Smear",src:"Daniel Gosset · Mac Miller “Rush Hour”",pal:["#D9622B","#2F6E73","#6B3E5C","#C29398","#1C1E20"],r:1.65,cost:"Sedang",jobs:["Body"],svg:`
+  <defs><linearGradient id="gs" x2="0" y2="1"><stop offset="0" stop-color="#6B3E5C"/><stop offset=".6" stop-color="#D9622B"/><stop offset="1" stop-color="#1C1E20"/></linearGradient></defs>
+  <rect width="90" height="160" fill="url(#gs)"/>
+  <g class="a" style="--d:4s;animation-name:smear">
+   ${[[10,30,26,"#C29398"],[60,52,22,"#D9622B"],[30,100,30,"#2F6E73"],[78,120,18,"#C29398"]].map(([x,y,r,c])=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.55}" fill="${c}" opacity=".55"/>`).join('')}
+   <path d="M34 160 C34 118 38 96 46 90 C54 96 58 118 58 160Z" fill="#1C1E20"/><circle cx="46" cy="80" r="9" fill="#1C1E20"/>
+  </g>`},
+ {n:"Thermal False-color",src:"Future Deluxe · Nike Tiempo",pal:["#DB18AE","#7A2086","#3BE3E8","#E7FF3A","#000000"],r:0.57,est:1,cost:"Mudah",jobs:["Hook"],svg:`
+  <defs><radialGradient id="th"><stop offset="0" stop-color="#E7FF3A"/><stop offset=".3" stop-color="#3BE3E8"/><stop offset=".65" stop-color="#DB18AE" stop-opacity=".8"/><stop offset="1" stop-color="#DB18AE" stop-opacity="0"/></radialGradient></defs>
+  <rect width="90" height="160" fill="#7A2086"/>
+  <circle cx="30" cy="40" r="46" fill="url(#th)" class="a" style="--d:5s;animation-name:orb"/>
+  <circle cx="60" cy="110" r="36" fill="url(#th)" class="a" style="--d:4s;animation-name:orb;animation-direction:reverse"/>
+  <g fill="none" stroke="#fff" stroke-width=".8" opacity=".9"><rect x="10" y="22" width="70" height="116"/><line x1="10" y1="80" x2="80" y2="80"/><circle cx="45" cy="80" r="12"/><rect x="28" y="22" width="34" height="18"/><rect x="28" y="120" width="34" height="18"/></g>`},
+ {n:"Graphite Line",src:"Masanobu Hiraoka · “On Being”",pal:["#F6F0E6","#3A3A3A","#D8463C"],r:8.0,cost:"Mudah",jobs:["Body"],svg:`
+  <rect width="90" height="160" fill="#F6F0E6"/>
+  <g class="a" style="--d:.3s;animation:boil .3s steps(2) infinite" fill="none" stroke="#3A3A3A" stroke-width="1.1" stroke-linecap="round">
+   <path pathLength="1" stroke-dasharray="1" d="M45 50 C70 50 72 90 45 110 C18 90 20 50 45 50Z" class="a" style="--d:4s;animation-name:draw;animation-timing-function:ease-in-out"/>
+   <path pathLength="1" stroke-dasharray="1" d="M45 46 L52 72 L78 74 L57 90 L64 116 L45 100 L26 116 L33 90 L12 74 L38 72Z" class="a" style="--d:4s;animation-name:draw;animation-timing-function:ease-in-out;animation-delay:-2s"/>
+   <path pathLength="1" stroke-dasharray="1" d="M20 130 C40 124 52 140 72 132" stroke="#D8463C" class="a" style="--d:4s;animation-name:draw"/>
+  </g>`},
+ {n:"Spec HUD",src:"JCYCGI · Nike GT Cut 4",pal:["#030305","#1C3253","#55B5C5","#ECA740","#0A1FD6"],r:2.91,cost:"Mudah",jobs:["Body","CTA"],svg:`
+  <defs><radialGradient id="hd" cx=".5" cy=".55"><stop offset="0" stop-color="#1C3253"/><stop offset="1" stop-color="#030305"/></radialGradient></defs>
+  <rect width="90" height="160" fill="url(#hd)"/>
+  <g class="a" style="--d:6s;animation-name:push;animation-direction:alternate"><path d="M14 92 C26 74 50 70 76 82 C80 88 78 96 70 98 L18 100 C12 100 11 96 14 92Z" fill="#0b1220" stroke="#55B5C5" stroke-width="1.2"/><path d="M18 100 L70 98" stroke="#ECA740" stroke-width="1.4"/></g>
+  <g fill="none" stroke="#55B5C5" stroke-width="1"><path d="M8 60 V52 H16"/><path d="M82 60 V52 H74"/><path d="M8 112 V120 H16"/><path d="M82 112 V120 H74"/></g>
+  <line x1="18" y1="106" x2="70" y2="106" stroke="#ECA740" stroke-width=".6" stroke-dasharray="2 2"/>
+  <svg x="8" y="30" width="74" height="10" overflow="hidden"><rect width="74" height="10" fill="#030305" class="a" style="--d:4s;animation:type 4s steps(18) infinite reverse;transform-box:view-box;transform-origin:100% 0"/></svg>
+  <text x="8" y="37" font-family="JetBrains Mono" font-size="6" fill="#55B5C5">CAM 02 // TRACTION</text>
+  <text x="8" y="140" font-family="JetBrains Mono" font-size="5.5" fill="#ECA740">GRIP +18% · 212 g</text>`},
+ {n:"Ligne Claire Retro",src:"Potto Collective · “La Langue des Vipères”",pal:["#E6D8BF","#9C745A","#6F7A3A","#9BE37A","#2B241C"],r:2.17,cost:"Sedang",jobs:["Body"],svg:`
+  <defs><radialGradient id="gg"><stop offset="0" stop-color="#9BE37A"/><stop offset="1" stop-color="#9BE37A" stop-opacity="0"/></radialGradient></defs>
+  <rect width="90" height="160" fill="#E6D8BF"/><rect y="112" width="90" height="48" fill="#9C745A"/>
+  <g class="a" style="--d:10s;animation-name:drift" stroke="#2B241C" stroke-width="1.2" stroke-linejoin="round">
+   <path d="M20 160 C20 128 30 112 45 112 C60 112 70 128 70 160Z" fill="#6F7A3A"/>
+   <path d="M33 70 C33 52 57 52 57 70 L57 86 C57 98 50 104 45 104 C40 104 33 98 33 86Z" fill="#E6C9A4"/>
+   <path d="M31 70 C30 50 60 48 59 70 C56 60 40 58 31 70Z" fill="#2B241C"/>
+  </g>
+  <circle cx="66" cy="44" r="22" fill="url(#gg)" class="a" style="--d:3s;animation-name:glow;animation-timing-function:ease-in-out"/>
+  <path d="M60 50 C62 38 70 36 72 44 C74 52 64 54 66 46" fill="none" stroke="#2B241C" stroke-width="1.2"/>`},
+ {n:"Process Reveal (format)",src:"Vût Nguyên · Catherine Prowse · Ugo Bienvenu “Arco” · The Line",pal:["#F6F0E6","#3A3A3A","#F2B440","#E0349E"],r:null,cost:"Mudah",jobs:["Body","Brand"],svg:`
+  <defs><clipPath id="c2"><rect width="90" height="160" class="a" style="--d:6s;animation-name:wipe;transform-box:view-box"/></clipPath><clipPath id="c3"><rect width="90" height="160" class="a" style="--d:6s;animation-name:wipe;animation-delay:2s;transform-box:view-box"/></clipPath>
+   <g id="art"><circle cx="58" cy="44" r="12"/><path d="M30 160 C30 120 34 98 45 92 C56 98 60 120 60 160Z"/><circle cx="45" cy="80" r="10"/></g></defs>
+  <rect width="90" height="160" fill="#F6F0E6"/><use href="#art" fill="none" stroke="#3A3A3A" stroke-width=".9"/>
+  <g clip-path="url(#c2)"><rect width="90" height="160" fill="#E6D8BF"/><use href="#art" fill="#9C745A"/></g>
+  <g clip-path="url(#c3)"><rect width="90" height="160" fill="#E0349E"/><circle cx="58" cy="44" r="12" fill="#F2B440"/><path d="M30 160 C30 120 34 98 45 92 C56 98 60 120 60 160Z" fill="#2B2550"/><circle cx="45" cy="80" r="10" fill="#2B2550"/></g>
+  <text x="6" y="152" font-family="JetBrains Mono" font-size="5.5" fill="#3A3A3A">sketsa → flat → final</text>`}
+];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const wall=document.getElementById('wall');
+wall.innerHTML=S.map((s,i)=>`<article class="card" data-tags="${[...s.jobs,s.cost].join(' ')}">
+ <div class="frame"><span class="num">${i<14?String(i+1):'F'}</span><svg viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Loop contoh gaya ${esc(s.n)}">${s.svg}</svg></div>
+ <div class="meta"><h3>${esc(s.n)}</h3><p class="src">${esc(s.src)}</p>
+ <div class="chips" title="${s.pal.join(' ')}">${s.pal.map(c=>`<i style="background:${c}"></i>`).join('')}</div>
+ <div class="tags"><span class="cost">${s.cost}</span>${s.r?`<span>${s.est?'≈':''}${s.r.toFixed(2).replace('.',',')} dtk/shot</span>`:''}${s.jobs.map(j=>`<span class="job">${j==='CTA'?'Payoff/CTA':j}</span>`).join('')}</div></div>
+</article>`).join('');
+
+const fb=[...document.querySelectorAll('#filters button')];
+fb.forEach(b=>b.addEventListener('click',()=>{
+ fb.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+ const f=b.dataset.f;
+ wall.querySelectorAll('.card').forEach(c=>{c.hidden=!(f==='all'||c.dataset.tags.split(' ').includes(f))});
+}));
+
+const MAX=8;
+const R=S.filter(s=>s.r).map(s=>({n:s.n,r:s.r,est:s.est})).sort((a,b)=>a.r-b.r);
+document.getElementById('bars').innerHTML=R.map(s=>`<div class="row${s.est?' est':''}"><span class="lab">${esc(s.n)}</span><span class="trk"><span class="kit" style="left:${1.5/MAX*100}%;width:${1/MAX*100}%"></span><span class="bar" style="width:${s.r/MAX*100}%"></span></span><span class="val">${s.r.toFixed(2).replace('.',',')} s</span></div>`).join('')+
+`<div class="axis"><span></span><div><span>0</span><span>2</span><span>4</span><span>6</span><span>8 dtk</span></div><span></span></div>`;
+}
+</script>
+</body>
+</html>
