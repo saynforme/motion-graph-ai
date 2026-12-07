@@ -53,3 +53,8 @@ Three more skills ship in this plugin, vendored from
 
 They need the Higgsfield MCP connector (paid credits) and install Blender as a Python module (~1 GB) on first use.
 Kit, examples and docs: `third_party/3d-engineering-video-claude-skills/` (see `VENDORED.md`).
+
+## Bundled: skill-creator
+`skills/skill-creator/` is Anthropic's skill-creator (Apache-2.0, see its `LICENSE.txt`, copied unchanged): draft a
+new skill, test it against prompts with and without the skill, review results in a viewer, and tune the
+description so it triggers. Use it to turn a new format or style from this kit into its own skill.
